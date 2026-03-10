@@ -1,6 +1,6 @@
 # Monocular Depth Estimation Experiments
 
-**Analysis and Applications of Depth Anything V2 (NeurIPS 2024)**
+**Evaluation and Applications of Depth Anything V2 (NeurIPS 2024)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -14,14 +14,14 @@ This repository documents depth estimation research conducted at the **Pattern R
 
 1. **Cross-scene generalisation** — How does Depth Anything V2 perform across indoor, outdoor, and driving scenes?
 2. **Metric vs. relative depth** — What are the accuracy trade-offs between metric (absolute-scale) and relative depth predictions?
-3. **Model scale analysis** — How does model size (Small / Base / Large / Giant) affect depth accuracy and inference latency?
+3. **Model scale study** — How does model size (Small / Base / Large / Giant) affect depth accuracy and inference latency?
 4. **Point cloud quality** — Can high-fidelity 3D point clouds be reconstructed from monocular depth alone?
 
 ## Key Contributions
 
-- **Improved point cloud pipeline** — Robust depth-to-point-cloud conversion with statistical outlier removal, voxel downsampling, and configurable depth range filtering (see `analysis/depth_to_pointcloud_improved.py`).
+- **Improved point cloud pipeline** — Robust depth-to-point-cloud conversion with statistical outlier removal, voxel downsampling, and configurable depth range filtering (see `evaluation/depth_to_pointcloud_improved.py`).
 - **Scene-stratified benchmarking** — Systematic evaluation across indoor, outdoor-urban, outdoor-nature, and driving scene categories.
-- **Model efficiency analysis** — Pareto-front analysis of accuracy vs. latency for selecting deployment-appropriate model variants.
+- **Model efficiency study** — Pareto-front evaluation of accuracy vs. latency for selecting deployment-appropriate model variants.
 
 ---
 
@@ -51,15 +51,15 @@ This repository documents depth estimation research conducted at the **Pattern R
 
 ```
 depth-estimation-experiments/
-├── analysis/
+├── evaluation/
 │   ├── depth_quality_benchmark.py        # Benchmark across model sizes
-│   ├── metric_vs_relative_comparison.py  # Metric vs relative depth analysis
-│   ├── indoor_outdoor_analysis.py        # Scene-stratified evaluation
+│   ├── metric_vs_relative_comparison.py  # Metric vs relative depth comparison
+│   ├── indoor_outdoor_evaluation.py      # Scene-stratified evaluation
 │   └── depth_to_pointcloud_improved.py   # Improved depth-to-pointcloud pipeline
 ├── visualizations/
 │   ├── depth_map_gallery.py              # Side-by-side depth visualizations
 │   ├── pointcloud_viewer.py              # 3D point cloud viewer
-│   ├── error_distribution.py             # Error distribution analysis
+│   ├── error_distribution.py             # Error distribution study
 │   └── model_size_vs_accuracy.py         # Efficiency Pareto front plots
 ├── applications/
 │   ├── autonomous_driving_integration.py # Driving-oriented depth pipeline
@@ -103,19 +103,19 @@ pip install -r requirements.txt
 
 ```bash
 # Full benchmark across all model sizes
-python analysis/depth_quality_benchmark.py \
+python evaluation/depth_quality_benchmark.py \
     --dataset_path /path/to/kitti \
     --model_size all \
     --output_dir results/tables/
 
-# Indoor/outdoor scene analysis
-python analysis/indoor_outdoor_analysis.py \
+# Indoor/outdoor scene evaluation
+python evaluation/indoor_outdoor_evaluation.py \
     --dataset_path /path/to/dataset \
     --scene_labels /path/to/scene_labels.json \
     --output_dir results/figures/
 
 # Generate point clouds
-python analysis/depth_to_pointcloud_improved.py \
+python evaluation/depth_to_pointcloud_improved.py \
     --input_image samples/driving_001.png \
     --depth_map samples/driving_001_depth.npy \
     --intrinsics configs/kitti.yaml \

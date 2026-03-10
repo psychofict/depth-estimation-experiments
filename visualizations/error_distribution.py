@@ -1,10 +1,10 @@
 """
-Error Distribution Analysis for Depth Estimation.
+Error Distribution Study for Depth Estimation.
 
 Generates:
   - Spatial error distribution heatmaps
   - Error vs depth-range histograms
-  - Per-region error analysis (centre vs periphery)
+  - Per-region error examination (centre vs periphery)
   - Depth-dependent error curves
 
 Author: Ebenezer Tarubinga, PRML Lab, Korea University
@@ -191,7 +191,7 @@ def plot_error_vs_depth(
 
 
 # ---------------------------------------------------------------------------
-# Centre vs periphery analysis
+# Centre vs periphery examination
 # ---------------------------------------------------------------------------
 
 
@@ -307,7 +307,7 @@ def plot_depth_dependent_curves(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Error distribution analysis for depth estimation.",
+        description="Error distribution study for depth estimation.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--pred_dir", type=str, required=True, help="Directory of predicted depths (.npy).")
@@ -387,7 +387,7 @@ def main() -> None:
             os.path.join(args.output_dir, "error_vs_depth.png"),
         )
 
-    print("\nError distribution analysis complete.")
+    print("\nError distribution study complete.")
 
 
 if __name__ == "__main__":

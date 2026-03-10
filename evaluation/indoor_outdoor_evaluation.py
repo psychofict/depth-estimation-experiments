@@ -1,5 +1,5 @@
 """
-Indoor / Outdoor Scene-Stratified Depth Analysis.
+Indoor / Outdoor Scene-Stratified Depth Evaluation.
 
 Splits depth estimation evaluation by scene category and analyses
 failure modes specific to each environment type:
@@ -98,7 +98,7 @@ def compute_depth_range_metrics(
 
 
 # ---------------------------------------------------------------------------
-# Spatial error analysis
+# Spatial error examination
 # ---------------------------------------------------------------------------
 
 
@@ -244,7 +244,7 @@ def plot_scene_comparison(
     print(f"Saved scene comparison to {output_path}")
 
 
-def plot_depth_range_analysis(
+def plot_depth_range_evaluation(
     range_metrics: Dict[str, Dict[str, float]],
     output_path: str,
 ) -> None:
@@ -261,7 +261,7 @@ def plot_depth_range_analysis(
     plt.tight_layout()
     fig.savefig(output_path, dpi=150, bbox_inches="tight")
     plt.close(fig)
-    print(f"Saved depth-range analysis to {output_path}")
+    print(f"Saved depth-range evaluation to {output_path}")
 
 
 def plot_spatial_error_heatmap(
@@ -330,7 +330,7 @@ def load_dataset(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Indoor / outdoor scene-stratified depth analysis.",
+        description="Indoor / outdoor scene-stratified depth evaluation.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--dataset_path", type=str, required=True, help="Root directory of the dataset.")
@@ -394,7 +394,7 @@ def main() -> None:
                 k: float(np.nanmean([rm[label][k] for rm in range_metrics_list]))
                 for k in METRIC_NAMES
             }
-        plot_depth_range_analysis(avg_range, os.path.join(args.output_dir, f"depth_range_{scene_type}.png"))
+        plot_depth_range_evaluation(avg_range, os.path.join(args.output_dir, f"depth_range_{scene_type}.png"))
 
     # Cross-scene comparison
     if scene_metrics:

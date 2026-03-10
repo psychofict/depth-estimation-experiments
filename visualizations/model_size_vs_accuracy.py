@@ -1,5 +1,5 @@
 """
-Model Size vs Accuracy Analysis.
+Model Size vs Accuracy Study.
 
 Plots:
   - Model parameters vs accuracy metrics
@@ -257,7 +257,7 @@ def plot_efficiency_summary(
     df: pd.DataFrame,
     output_path: str,
 ) -> None:
-    """Combined efficiency analysis: normalised radar chart.
+    """Combined efficiency evaluation: normalised radar chart.
 
     Normalises each metric to [0, 1] (higher = better) and plots
     a grouped bar chart for quick comparison.
@@ -362,7 +362,7 @@ def load_results(csv_path: Optional[str]) -> pd.DataFrame:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Model size vs accuracy analysis and Pareto-front plots.",
+        description="Model size vs accuracy evaluation and Pareto-front plots.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--results_csv", type=str, default=None,

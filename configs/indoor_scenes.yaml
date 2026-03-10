@@ -31,7 +31,7 @@ evaluation:
   centre_crop: true
   crop_margin: 16  # pixels to exclude at border
 
-scene_analysis:
+scene_evaluation:
   depth_bins:
     - [0.1, 1.0]
     - [1.0, 3.0]
