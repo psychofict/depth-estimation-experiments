@@ -1,0 +1,49 @@
+# Configuration for NYU Depth V2 benchmark
+# Silberman et al., "Indoor Segmentation and Support Inference from RGBD Images", ECCV 2012
+# Author: Ebenezer Tarubinga, PRML Lab, Korea University
+
+experiment:
+  name: nyu_depth_v2
+  description: Evaluation on the NYU Depth V2 indoor benchmark (654 test images)
+
+dataset:
+  name: nyu_depth_v2
+  root: data/nyu_v2/
+  split: eigen  # Eigen split (654 test images)
+  n_test: 654
+
+intrinsics:
+  fx: 518.8579
+  fy: 519.4696
+  cx: 325.5824
+  cy: 253.7362
+
+image_size:
+  width: 640
+  height: 480
+
+depth:
+  min_depth: 0.001
+  max_depth: 10.0
+  depth_scale: 1000.0
+
+model:
+  sizes: [small, base, large, giant]
+  input_size: [518, 518]
+
+evaluation:
+  metrics: [abs_rel, sq_rel, rmse, rmse_log, d1, d2, d3]
+  eigen_crop: true  # Standard Eigen centre crop for NYU
+  crop_bounds:
+    top: 45
+    bottom: 471
+    left: 41
+    right: 601
+
+alignment:
+  method: median_scaling  # or least_squares
+  per_image: true
+
+output:
+  results_csv: results/tables/nyu_v2_results.csv
+  figures_dir: results/figures/nyu_v2/

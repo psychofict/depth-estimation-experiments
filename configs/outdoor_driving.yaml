@@ -1,0 +1,49 @@
+# Configuration for outdoor driving scene experiments
+# Based on KITTI camera setup (Camera 02)
+# Author: Ebenezer Tarubinga, PRML Lab, Korea University
+
+experiment:
+  name: outdoor_driving
+  description: Depth estimation evaluation on driving scenes (KITTI-style)
+
+intrinsics:
+  fx: 721.5377
+  fy: 721.5377
+  cx: 609.5593
+  cy: 172.8540
+
+image_size:
+  width: 1242
+  height: 375
+
+depth:
+  min_depth: 1.0
+  max_depth: 80.0
+  depth_scale: 256.0  # for 16-bit PNG: depth_m = pixel_value / depth_scale
+
+model:
+  sizes: [small, base, large, giant]
+  input_size: [518, 518]
+
+evaluation:
+  metrics: [abs_rel, sq_rel, rmse, rmse_log, d1, d2, d3]
+  scene_type: driving
+  eigen_split: true
+  garg_crop: true  # Apply Garg/Eigen centre crop for evaluation
+
+bev:
+  range_x: [-15.0, 15.0]
+  range_z: [1.0, 60.0]
+  resolution: 0.1
+  road_fraction: 0.65
+
+collision_warning:
+  warning_threshold_m: 12.0
+  danger_threshold_m: 5.0
+  n_strips: 7
+
+pointcloud:
+  voxel_size: 0.05
+  sor_neighbors: 20
+  sor_std_ratio: 2.0
+  compute_normals: true

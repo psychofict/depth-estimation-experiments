@@ -1,0 +1,55 @@
+# Configuration for indoor scene experiments
+# Based on typical RGB-D sensor setup (e.g., Intel RealSense D435)
+# Author: Ebenezer Tarubinga, PRML Lab, Korea University
+
+experiment:
+  name: indoor_scenes
+  description: Depth estimation evaluation on indoor scenes
+
+intrinsics:
+  fx: 577.871
+  fy: 577.871
+  cx: 319.5
+  cy: 239.5
+
+image_size:
+  width: 640
+  height: 480
+
+depth:
+  min_depth: 0.1
+  max_depth: 10.0
+  depth_scale: 1000.0  # for 16-bit PNG in millimetres
+
+model:
+  sizes: [small, base, large, giant]
+  input_size: [518, 518]
+
+evaluation:
+  metrics: [abs_rel, sq_rel, rmse, rmse_log, d1, d2, d3]
+  scene_type: indoor
+  centre_crop: true
+  crop_margin: 16  # pixels to exclude at border
+
+scene_analysis:
+  depth_bins:
+    - [0.1, 1.0]
+    - [1.0, 3.0]
+    - [3.0, 5.0]
+    - [5.0, 10.0]
+  failure_modes:
+    - reflective_surfaces
+    - thin_structures
+    - low_texture_regions
+    - close_range
+
+pointcloud:
+  voxel_size: 0.02
+  sor_neighbors: 30
+  sor_std_ratio: 1.5
+  compute_normals: true
+
+tsdf:
+  voxel_length: 0.01
+  sdf_trunc: 0.04
+  depth_trunc: 5.0

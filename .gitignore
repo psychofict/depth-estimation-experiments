@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model weights
+checkpoints/
+data/
+datasets/
+*.pth
+*.pt
+*.onnx
+*.ckpt
+
+# Results (keep .gitkeep)
+results/tables/*.csv
+results/figures/*.png
+results/figures/*.pdf
+results/pointclouds/
+*.ply
+*.npy
+*.npz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+wandb/
+runs/

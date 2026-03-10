@@ -1,0 +1,51 @@
+# Configuration for KITTI depth benchmark
+# Geiger et al., "Are we ready for Autonomous Driving?", CVPR 2012
+# Author: Ebenezer Tarubinga, PRML Lab, Korea University
+
+experiment:
+  name: kitti_eigen
+  description: Evaluation on the KITTI depth benchmark (Eigen split, 697 test images)
+
+dataset:
+  name: kitti
+  root: data/kitti/
+  split: eigen
+  n_test: 697
+
+intrinsics:
+  fx: 721.5377
+  fy: 721.5377
+  cx: 609.5593
+  cy: 172.8540
+
+image_size:
+  width: 1242
+  height: 375
+
+depth:
+  min_depth: 0.001
+  max_depth: 80.0
+  depth_scale: 256.0  # KITTI depth PNG: depth_m = pixel / 256.0
+  sparse: true  # KITTI provides sparse LiDAR ground truth
+
+model:
+  sizes: [small, base, large, giant]
+  input_size: [518, 518]
+
+evaluation:
+  metrics: [abs_rel, sq_rel, rmse, rmse_log, d1, d2, d3]
+  garg_crop: true  # Garg/Eigen crop for KITTI
+  crop_bounds:
+    top: 153
+    bottom: 371
+    left: 44
+    right: 1197
+  cap_depth: 80.0  # Cap predicted depth at 80m
+
+alignment:
+  method: median_scaling
+  per_image: true
+
+output:
+  results_csv: results/tables/kitti_results.csv
+  figures_dir: results/figures/kitti/
