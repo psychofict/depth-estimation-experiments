@@ -4,9 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This repository documents depth estimation research conducted at the **Pattern Recognition & Machine Learning (PRML) Lab, Korea University**, under the supervision of **Prof. Seong-Whan Lee**. The work investigates the capabilities of [Depth Anything V2](https://arxiv.org/abs/2406.09414) (Yang et al., NeurIPS 2024) for monocular depth estimation, with a focus on autonomous driving applications.
-
-**Author:** Ebenezer Tarubinga, M.Sc. Artificial Intelligence, Korea University
+The work investigates the capabilities of [Depth Anything V2](https://arxiv.org/abs/2406.09414) (Yang et al., NeurIPS 2024) for monocular depth estimation, with a focus on autonomous driving applications.
 
 ---
 
@@ -85,7 +83,7 @@ depth-estimation-experiments/
 
 ```bash
 # Clone the repository
-git clone https://github.com/ebenezertarubinga/depth-estimation-experiments.git
+git clone https://github.com/psychofict/depth-estimation-experiments.git
 cd depth-estimation-experiments
 
 # Create a virtual environment
@@ -135,25 +133,6 @@ python visualizations/depth_map_gallery.py \
 python visualizations/model_size_vs_accuracy.py \
     --results_csv results/tables/benchmark_results.csv \
     --output_dir results/figures/
-```
-
----
-
-## Acknowledgements
-
-This work is based on **Depth Anything V2** by Yang et al. (NeurIPS 2024). We gratefully acknowledge the authors for releasing their models and code. Research conducted at the Pattern Recognition & Machine Learning Lab, Korea University, under the supervision of Prof. Seong-Whan Lee.
-
-## Citation
-
-If you use this code in your research, please cite the original Depth Anything V2 paper:
-
-```bibtex
-@inproceedings{yang2024depth,
-  title     = {Depth Anything V2},
-  author    = {Yang, Lihe and Kang, Bingyi and Huang, Zilong and Zhao, Zhen and Xu, Xiaogang and Feng, Jiashi and Zhao, Hengshuang},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  year      = {2024}
-}
 ```
 
 ## License
